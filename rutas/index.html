@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rutas Anita</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#9C3F62">
+<script>
+var APP="https://claude.ai/artifact/D7dEtFXUg6vTvdDA2Vrk2L";
+var standalone=matchMedia("(display-mode: standalone)").matches||new URLSearchParams(location.search).has("app");
+if(standalone)location.replace(APP);
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+</script>
+<style>body{margin:0;font:18px/1.5 system-ui,sans-serif;background:#FAF7F5;color:#16170f;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px;box-sizing:border-box}img{width:120px;height:120px;border-radius:28px}h1{margin:16px 0 8px}button{font:inherit;font-weight:700;background:#9C3F62;color:#fff;border:0;border-radius:14px;padding:16px 28px;margin:16px 0;min-height:56px}p{max-width:420px;margin:8px auto}</style>
+</head><body><main><img src="icon-512.png" alt=""><h1>Rutas Anita</h1>
+<button id="b" hidden>Instalar en el móvil</button>
+<p id="t">Toca los tres puntos de Chrome › «Añadir a pantalla de inicio» › «Instalar».</p>
+<p><a href="https://claude.ai/artifact/D7dEtFXUg6vTvdDA2Vrk2L">Abrir sin instalar</a></p></main>
+<script>
+var ev;addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;document.getElementById("b").hidden=false;document.getElementById("t").textContent="Pulsa el botón y confirma.";});
+document.getElementById("b").onclick=function(){if(ev){ev.prompt();}};
+addEventListener("appinstalled",function(){document.getElementById("t").textContent="Instalada. Ya puedes abrirla desde su icono.";document.getElementById("b").hidden=true;});
+</script></body></html>
